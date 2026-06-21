@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""repo-gcx - AOSP 部分源码下载工具的全局启动脚本"""
+
+import sys
+from pathlib import Path
+import importlib.util
+
+def main():
+    cwd = Path.cwd()
+    search_dir = cwd
+
+    for _ in range(10):
+        repo_gcx_py = search_dir / "repo-gcx" / "repo-gcx.py"
+        if repo_gcx_py.exists():
+            spec = importlib.util.spec_from_file_location("repo_gcx", str(repo_gcx_py))
+            repo_gcx = importlib.util.module_from_spec(spec)
+            sys.modules['repo_gcx'] = repo_gcx
+            spec.loader.exec_module(repo_gcx)
+
+            sys.argv[0] = "repo-gcx"
+            repo_gcx.main()
+            return
+
+        parent = search_dir.parent
+        if parent == search_dir:
+            break
+        search_dir = parent
+
+    print("[ERROR] Cannot find repo-gcx directory")
+    print("\nPlease ensure:")
+    print("  1. You are in an AOSP source directory")
+    print("  2. repo-gcx has been cloned to this directory")
+    print("\nExample:")
+    print("  cd ~/my-aosp")
+    print("  git clone https://github.com/yourname/repo-gcx.git")
+    print("  repo-gcx init -m android-11-bluetooth")
+    sys.exit(1)
+
+if __name__ == "__main__":
+    main()

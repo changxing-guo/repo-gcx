@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+    <remote name="aosp"
+            fetch="https://aosp.tuna.tsinghua.edu.cn/platform"/>
+
+    <!-- ✅ 统一版本标签 -->
+    <default revision="android-11.0.0_r48"/>
+
+    <!-- 蓝牙公共接口 -->
+    <project path="frameworks/base"
+             name="frameworks/base"/>
+
+    <!-- 蓝牙服务 -->
+    <project path="packages/apps/Bluetooth"
+             name="packages/apps/Bluetooth"/>
+
+    <!-- 蓝牙协议栈 -->
+    <project path="system/bt"
+             name="system/bt"/>
+
+    <!-- 蓝牙HAL接口定义 -->
+    <project path="hardware/interfaces"
+             name="hardware/interfaces"/>
+
+    <!-- Broadcom蓝牙库 -->
+    <project path="hardware/broadcom/libbt"
+             name="hardware/broadcom/libbt"/>
+
+    <!-- Qualcomm蓝牙 -->
+    <project path="hardware/qcom/bt"
+             name="hardware/qcom/bt"/>
+
+    <!-- Qualcomm SDM845蓝牙 -->
+    <project path="hardware/qcom/sdm845/bt"
+             name="hardware/qcom/sdm845/bt"/>
+
+</manifest>
